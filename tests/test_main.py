@@ -28,5 +28,5 @@ def test_version():
 
     assert response.status_code == 200
     assert response.json() == {
-        "version": "1.9.0"
+        "version": "1.0.0"
     }
