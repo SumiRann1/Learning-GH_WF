@@ -22,3 +22,28 @@ jobs:
         uses: actions/checkout@v4
       - name: Step Two
         run: "Get-ChildItem Env: | Sort-Object Name"
+  job3:
+    name: Compile hello world cpp program
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: create main.cpp
+        run: "echo '#include <iostream>\nint main() { std::cout << \"Hello, World!\" << std::endl; return 0; }' > main.cpp"
+      - name: run main.cpp
+        run: "g++ main.cpp -o main && ./main"
+    
+  job4:
+    name: Hello World from python!
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: Create main.py
+        run: |
+          cat << 'EOF' > main.py
+          #!/usr/bin/env python3
+          print("Hello, World!")
+          EOF
+      - name: run main.py
+        run: python3 main.py
