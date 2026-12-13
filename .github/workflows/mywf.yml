@@ -47,3 +47,12 @@ jobs:
           EOF
       - name: run main.py
         run: python3 main.py
+
+  job5:
+    name: Run repo test script
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: Run
+        run: python3 GitHub_Actions/test.py
