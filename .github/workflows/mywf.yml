@@ -11,6 +11,8 @@ on:
         required: true
         default: "2"
         type: string
+env:
+  SERVICE_NAME: mascot-api
 
 jobs:
   job1:
@@ -65,3 +67,30 @@ jobs:
         env:
           INPUT_VALUE: ${{ inputs.value || '2' }}
         run: python3 GitHub_Actions/test.py "$INPUT_VALUE"
+
+  job6:
+    name: lint and test of mascot-api
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: set up python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: install dependencies
+        run: |
+          pip install -r GitHub_Actions/Developing_CICD_pipeline/development-requirements.txt
+          pip install -r GitHub_WorkFLow/requirements-dev.txt
+      - name: Lint Testing
+        working-directory: GitHub_Actions/Developing_CICD_pipeline
+        run: |
+          flake8 --ignore=E501,E231 *.py
+          pylint --disable=C0301 *.py
+          ruff check --ignore EXE001 *.py
+      - name: Run unit tests
+        working-directory: GitHub_Actions/Developing_CICD_pipeline
+        run: python -m unittest --verbose --failfast
+      - name: Pytest on GitHub_WorkFLow dir
+        working-directory: GitHub_WorkFLow
+        run: python -m pytest -v
